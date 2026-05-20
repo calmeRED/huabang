@@ -1,0 +1,92 @@
+<section id="inquiry" class="section" style="background:var(--card-bg);">
+  <div class="container">
+    <h2 class="section-title" data-i18n="form_title">快速询价</h2>
+    <form id="inquiry-form" class="inquiry-form" onsubmit="return validateForm(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label><span class="required-mark">*</span><span data-i18n="form_company">公司/称呼</span></label>
+          <input type="text" name="company" class="form-input" data-i18n-placeholder="form_company" required>
+          <span class="error-text" data-i18n="form_required">必填项</span>
+        </div>
+        <div class="form-group">
+          <label><span class="required-mark">*</span><span data-i18n="form_email">邮箱</span></label>
+          <input type="email" name="email" class="form-input" data-i18n-placeholder="form_email" required>
+          <span class="error-text" data-i18n="form_required">必填项</span>
+        </div>
+        <div class="form-group">
+          <label><span class="required-mark">*</span><span data-i18n="form_phone">电话</span></label>
+          <input type="tel" name="phone" class="form-input" data-i18n-placeholder="form_phone" required>
+          <span class="error-text" data-i18n="form_required">必填项</span>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label><span class="required-mark">*</span><span data-i18n="form_item">物品</span></label>
+          <select name="item" class="form-input" required>
+            <option value="">请选择</option>
+            <option value="茶叶袋">茶叶袋</option>
+            <option value="咖啡袋">咖啡袋</option>
+            <option value="冷冻食品膜">冷冻食品膜</option>
+            <option value="其他">其他</option>
+          </select>
+          <span class="error-text" data-i18n="form_required">必填项</span>
+        </div>
+        <div class="form-group">
+          <label><span class="required-mark">*</span><span data-i18n="form_quantity">数量</span></label>
+          <input type="number" name="quantity" class="form-input" min="1" required>
+          <span class="error-text" data-i18n="form_required">必填项</span>
+        </div>
+        <div class="form-group">
+          <label><span class="required-mark">*</span><span data-i18n="form_unit_price">单价</span></label>
+          <input type="number" name="unit_price" class="form-input" step="0.01" required>
+          <span class="error-text" data-i18n="form_required">必填项</span>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group full-width">
+          <label><span data-i18n="form_other">其他详细需求</span></label>
+          <textarea name="other" class="form-input" rows="4" data-i18n-placeholder="form_other"></textarea>
+        </div>
+      </div>
+      <div class="form-submit">
+        <button type="submit" class="btn-primary" data-i18n="form_submit">提交询价</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+.inquiry-form {
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--white);
+  padding: 40px;
+  border-radius: 8px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  position: relative;
+}
+
+.form-group.full-width {
+  grid-column: span 3;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.form-submit {
+  text-align: center;
+  margin-top: 20px;
+}
+</style>
