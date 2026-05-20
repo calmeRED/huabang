@@ -7,12 +7,21 @@
       <a href="#cases" class="btn-secondary" data-i18n="btn_view_cases">查看案例</a>
     </div>
     <div class="hero-stats">
-      <span><span data-i18n="stats_served">已服务</span> <strong>500+</strong> <span data-i18n="stats_companies">家企业</span></span>
+      <span><span data-i18n="stats_served">已服务</span> <strong id="total-companies">500+</strong> <span data-i18n="stats_companies">家企业</span></span>
       <span class="divider">|</span>
       <span><span data-i18n="stats_countries">覆盖</span> <strong>30+</strong> <span data-i18n="stats_nations">个国家</span></span>
     </div>
   </div>
 </section>
+
+<script>
+async function updateStats() {
+  const count = await getTotalInquiryCount();
+  document.getElementById('total-companies').textContent = (count + 500) + '+';
+}
+
+document.addEventListener('DOMContentLoaded', updateStats);
+</script>
 
 <style>
 .hero-section {

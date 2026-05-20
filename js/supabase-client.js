@@ -74,3 +74,16 @@ window.saveInquiryToSupabase = saveInquiry;
 window.loadMessages = loadMessages;
 window.saveMessageToSupabase = saveMessage;
 window.incrementMessageViews = incrementViews;
+window.getTotalInquiryCount = getTotalInquiryCount;
+
+async function getTotalInquiryCount() {
+  const { count, error } = await supabase
+    .from('inquiries')
+    .select('*', { count: 'exact', head: true });
+
+  if (error) {
+    console.error('Error getting count:', error);
+    return 0;
+  }
+  return count || 0;
+}
