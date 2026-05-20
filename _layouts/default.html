@@ -5,12 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ page.title }}</title>
   <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
   {% include nav.html %}
   {{ content }}
   {% include footer.html %}
   <script src="/js/translations.js"></script>
+  <script src="/js/supabase-client.js"></script>
   <script src="/js/form-validation.js"></script>
 </body>
 </html>

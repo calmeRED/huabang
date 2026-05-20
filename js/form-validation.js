@@ -31,11 +31,12 @@ function submitForm(form) {
   const formData = new FormData(form);
   const data = Object.fromEntries(formData);
 
-  console.log('Form submitted:', data);
-
-  // 这里调用 Supabase 提交逻辑
-  // saveInquiryToSupabase(data);
-
-  alert('询价提交成功！我们将在 24 小时内与您联系。');
-  form.reset();
+  saveInquiryToSupabase(data).then(success => {
+    if (success) {
+      alert('询价提交成功！我们将在 24 小时内与您联系。');
+      form.reset();
+    } else {
+      alert('提交失败，请稍后重试。');
+    }
+  });
 }
