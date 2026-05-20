@@ -1,0 +1,74 @@
+---
+layout: default
+title: 留言详情 - 华邦印刷
+---
+<div class="message-detail-page">
+  <div class="container">
+    <a href="/" class="back-link">← 返回首页</a>
+    <div id="message-content" class="message-detail-card">
+      <!-- 动态加载留言详情 -->
+    </div>
+  </div>
+</div>
+
+<style>
+.message-detail-page {
+  padding: 100px 0 40px;
+}
+
+.back-link {
+  color: var(--accent);
+  text-decoration: none;
+  margin-bottom: 20px;
+  display: inline-block;
+}
+
+.message-detail-card {
+  background: var(--card-bg);
+  padding: 40px;
+  border-radius: 8px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.message-detail-card h2 {
+  margin-bottom: 20px;
+}
+</style>
+
+<script>
+async function loadMessageDetail() {
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id');
+
+  if (!id) {
+    document.getElementById('message-content').innerHTML = '<p>留言不存在</p>';
+    return;
+  }
+
+  const { data: messages, error } = await supabase
+    .from('messages')
+    .select('*')
+    .eq('id', id)
+    .single();
+
+  if (error || !messages) {
+    document.getElementById('message-content').innerHTML = '<p>留言不存在</p>';
+    return;
+  }
+
+  await window.incrementMessageViews(id);
+
+  document.getElementById('message-content').innerHTML = `
+    <h2>留言详情</h2>
+    <p><strong>公司:</strong> ${maskCompany(messages.company)}</p>
+    <p><strong>物品:</strong> ${messages.item}</p>
+    <p><strong>单价:</strong> ${maskPrice(messages.unit_price)}</p>
+    <p><strong>数量:</strong> ${messages.quantity}-${messages.quantity * 2}</p>
+    ${messages.other ? `<p><strong>详细需求:</strong> ${messages.other}</p>` : ''}
+    <p class="message-views" style="margin-top:20px;">已有 ${(messages.views || 0) + 1} 人浏览</p>
+  `;
+}
+
+document.addEventListener('DOMContentLoaded', loadMessageDetail);
+</script>

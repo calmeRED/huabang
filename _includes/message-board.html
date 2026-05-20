@@ -1,0 +1,133 @@
+<section id="message-board" class="section">
+  <div class="container">
+    <h2 class="section-title" data-i18n="message_title">留言板</h2>
+    <div id="messages-container" class="messages-grid">
+      <!-- 动态加载留言 -->
+    </div>
+    <div class="message-pagination">
+      <button class="btn-secondary" onclick="loadMoreMessages()">加载更多</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.messages-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.message-card {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.message-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.message-company {
+  font-weight: bold;
+  color: var(--primary);
+}
+
+.message-item {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.message-price {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.message-price::before {
+  content: '单价: ';
+}
+
+.message-quantity {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.message-quantity::before {
+  content: '数量: ';
+}
+
+.message-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.message-views {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.message-btn {
+  background: var(--accent);
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.message-btn:hover {
+  background: #1a7fd9;
+}
+</style>
+
+<script>
+function maskPrice(price) {
+  const digits = String(Math.floor(price)).length;
+  return '*'.repeat(digits);
+}
+
+function maskCompany(name) {
+  if (name.length <= 2) return name + '***';
+  return name.substring(0, Math.ceil(name.length / 2)) + '***';
+}
+
+function maskContact(contact) {
+  return '***';
+}
+
+function renderMessages(messages) {
+  const container = document.getElementById('messages-container');
+  container.innerHTML = messages.map(msg => `
+    <div class="message-card">
+      <div class="message-header">
+        <span class="message-company">${maskCompany(msg.company)}</span>
+        <span class="message-item">需要采购: ${msg.item}</span>
+      </div>
+      <div class="message-price">${maskPrice(msg.unit_price)}</div>
+      <div class="message-quantity">${msg.quantity}-${msg.quantity * 2}</div>
+      <div class="message-footer">
+        <span class="message-views">${msg.views || 0} 人浏览</span>
+        <div>
+          <a href="/message.html?id=${msg.id}" class="message-btn">查看详情</a>
+          <a href="#inquiry" class="message-btn" style="margin-left:8px;">我要询价</a>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function loadMessages() {
+  const messages = await window.loadMessages();
+  renderMessages(messages);
+}
+
+document.addEventListener('DOMContentLoaded', loadMessages);
+</script>
