@@ -1,0 +1,9 @@
+title: 华邦印刷
+description: 超低成本大宗印刷品定制 - 茶叶袋、咖啡袋、冷冻食品膜
+lang: zh-CN
+baseurl: ""
+url: ""
+
+sass:
+  sass_dir: css
+  style: compressed
