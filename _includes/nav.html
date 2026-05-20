@@ -1,0 +1,56 @@
+<nav class="fixed-nav">
+  <div class="container nav-content">
+    <div class="nav-logo">华邦印刷</div>
+    <ul class="nav-menu">
+      <li><a href="#hero" data-i18n="nav_home">首页</a></li>
+      <li><a href="#products" data-i18n="nav_products">产品</a></li>
+      <li><a href="#cases" data-i18n="nav_cases">案例</a></li>
+      <li><a href="#faq" data-i18n="nav_faq">FAQ</a></li>
+    </ul>
+    <button id="lang-toggle" class="lang-btn" onclick="toggleLanguage()">EN</button>
+  </div>
+</nav>
+
+<style>
+.fixed-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: var(--white);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  z-index: 1000;
+}
+
+.nav-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+
+.nav-logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--primary);
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.nav-menu a {
+  text-decoration: none;
+  color: var(--primary);
+}
+
+.lang-btn {
+  background: none;
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+</style>
