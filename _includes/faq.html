@@ -1,0 +1,96 @@
+<section id="faq" class="section">
+  <div class="container">
+    <h2 class="section-title" data-i18n="faq_title">常见问题</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          最低起订量是多少？
+          <span class="faq-icon">▼</span>
+        </button>
+        <div class="faq-answer">我们的最低起订量为 1000 件。具体根据产品类型和材质而定。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          交货周期多长？
+          <span class="faq-icon">▼</span>
+        </button>
+        <div class="faq-answer">标准交货周期为 7-14 天。加急服务可缩短至 3-5 天。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          支持哪些文件格式？
+          <span class="faq-icon">▼</span>
+        </button>
+        <div class="faq-answer">我们支持 PDF、AI、PSD、CDR 等常见设计格式。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          可以打样吗？
+          <span class="faq-icon">▼</span>
+        </button>
+        <div class="faq-answer">是的，我们提供打样服务。打样费用将在确认订单后抵扣。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          运费怎么算？
+          <span class="faq-icon">▼</span>
+        </button>
+        <div class="faq-answer">运费根据订单重量、体积和目的地计算。批量订单可享免运费优惠。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq-list {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border);
+}
+
+.faq-question {
+  width: 100%;
+  padding: 20px 0;
+  background: none;
+  border: none;
+  text-align: left;
+  font-size: 16px;
+  color: var(--primary);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.faq-icon {
+  font-size: 12px;
+  transition: transform 0.2s;
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s;
+  padding-bottom: 0;
+  color: var(--text-secondary);
+}
+
+.faq-item.open .faq-answer {
+  max-height: 200px;
+  padding-bottom: 20px;
+}
+
+.faq-item.open .faq-icon {
+  transform: rotate(180deg);
+}
+</style>
+
+<script>
+function toggleFaq(el) {
+  const item = el.parentElement;
+  item.classList.toggle('open');
+}
+</script>
