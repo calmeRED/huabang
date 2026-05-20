@@ -1,0 +1,32 @@
+<section id="cases" class="section" style="background:var(--card-bg);">
+  <div class="container">
+    <h2 class="section-title" data-i18n="cases_title">案例展示</h2>
+    <div class="cases-grid">
+      {% for i in (1..6) %}
+      <div class="case-card card">
+        <div class="case-image" style="background:#ddd;height:180px;border-radius:4px;"></div>
+        <h3 class="case-name">案例 {{ i }}</h3>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+.cases-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.case-card {
+  padding: 12px;
+}
+
+.case-name {
+  margin-top: 12px;
+  font-size: 16px;
+  text-align: center;
+  color: var(--primary);
+}
+</style>
